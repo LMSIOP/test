@@ -1,0 +1,201 @@
+tables:
+  - name: demo.demo_audit.orders
+    primary_key: row_id
+    columns:
+      - name: row_id
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: unique_value_check
+            severity: hard
+            adjustment: flag_duplicate
+      - name: order_id
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: unique_value_check
+            severity: soft
+            adjustment: flag_duplicate
+      - name: order_date
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: date_format_range_check
+            severity: soft
+            adjustment: check_date_ranges
+            params:
+              min_date: "2010-01-01"
+              max_date: "2026-12-31"
+      - name: ship_date
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: date_format_range_check
+            severity: soft
+            adjustment: check_date_ranges
+            params:
+              min_date: "2010-01-01"
+              max_date: "2026-12-31"
+          - rule_name : ship_date_after_order_date_check
+            severity : hard
+            adjustment : flag_invalid_date_order
+            params:
+              order_date_column: order_date
+              ship_date_column : ship_date
+              max_days_allowed : 30 
+      - name: ship_mode
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: special_character_check
+            severity: soft
+            adjustment: remove_or_replace_special_characters
+      - name: customer_id
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+      - name: customer_name
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: special_character_check
+            severity: soft
+            adjustment: remove_or_replace_special_characters
+          - rule_name: leading_trailing_spaces_check
+            severity: soft
+            adjustment: trim_leading_and_trailing_spaces
+          - rule_name: consecutive_spaces_check
+            severity: soft
+            adjustment: trim_leading_and_trailing_spaces
+      - name: segment
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: country
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: city
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: state
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: postal_code
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: positive_number_check
+            severity: soft
+            adjustment: replace_negative_with_0_or_abs
+      - name: region
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: product_id
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+      - name: category
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: sub_category
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: product_name
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: special_character_check
+            severity: soft
+            adjustment: remove_or_replace_special_characters
+          - rule_name: leading_trailing_spaces_check
+            severity: soft
+            adjustment: trim_leading_and_trailing_spaces
+          - rule_name: consecutive_spaces_check
+            severity: soft
+            adjustment: trim_leading_and_trailing_spaces
+      - name: sales
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: positive_number_check
+            severity: hard
+            adjustment: replace_negative_with_0_or_abs
+      - name: quantity
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: positive_number_check
+            severity: hard
+            adjustment: replace_negative_with_0_or_abs
+          - rule_name: minimum_length_check
+            severity: soft
+            adjustment: pad_short_strings_or_flag
+            params:
+              min_value: 1
+      - name: discount
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: profit
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+      - name: ingestion_timestamp
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: hard
+            adjustment: fill_missing_with_any_value
+          - rule_name: date_format_range_check
+            severity: soft
+            adjustment: check_date_ranges
+            params:
+              min_date: "2020-01-01 00:00:00"
+              max_date: "2026-12-31 23:59:59"
+      - name: ingestion_file_name
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: special_character_check
+            severity: soft
+            adjustment: remove_or_replace_special_characters
+      - name: ingestion_user_name
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
+          - rule_name: special_character_check
+            severity: soft
+            adjustment: remove_or_replace_special_characters
+      - name: order_month
+        rules:
+          - rule_name: not_null_or_blank_check
+            severity: soft
+            adjustment: fill_missing_with_any_value
